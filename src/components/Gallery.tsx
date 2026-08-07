@@ -12,8 +12,20 @@ import stargazingEvent from "@/assets/stargazing-event.jpg";
 import cleanupTeamBaskets from "@/assets/cleanup-team-baskets.jpg";
 import cleanupCollage from "@/assets/cleanup-collage.jpg";
 import certificateAppreciation from "@/assets/certificate-appreciation.jpg";
+import heroForestAerial from "@/assets/hero-forest-aerial.jpg";
+import aboutAerialVillage from "@/assets/about-aerial-village.jpg";
+import pobaRiverSunset from "@/assets/poba-river-sunset.jpg";
+import pobaRiverbankSunset from "@/assets/poba-riverbank-sunset.jpg";
+import pobaSunsetSandbars from "@/assets/poba-sunset-sandbars.jpg";
+import pobaGoldenSunrise from "@/assets/poba-golden-sunrise.jpg";
 
 const galleryImages = [
+  { src: heroForestAerial, alt: "Aerial view of the road cutting through the dense Poba forest canopy at sunrise", category: "Nature" },
+  { src: pobaGoldenSunrise, alt: "Golden sunrise over the river with the Poba treeline silhouetted against the sky", category: "Nature" },
+  { src: pobaSunsetSandbars, alt: "Sunset over the river sandbars beside the Poba treeline", category: "Nature" },
+  { src: pobaRiverbankSunset, alt: "Aerial view of the Poba riverbank and treeline at sunset", category: "Nature" },
+  { src: pobaRiverSunset, alt: "Braided river channels and sandbars beside Poba Reserve Forest at sunset", category: "Nature" },
+  { src: aboutAerialVillage, alt: "Aerial view of the road and bridge crossing the river beside a village at the edge of Poba Reserve Forest", category: "Nature" },
   { src: heroForest, alt: "Aerial view of Poba Reserve Forest", category: "Nature" },
   { src: cleanupDrive1, alt: "Volunteers during cleanup drive", category: "Our Work" },
   { src: forestTrailWalk, alt: "Volunteers walking through the forest trail", category: "Our Work" },
@@ -43,19 +55,19 @@ const Gallery = () => {
   return (
     <section className="section-padding bg-cream">
       <div className="container-wide">
-        <div className="text-center max-w-3xl mx-auto mb-16">
-          <span className="inline-block text-sm font-medium text-accent uppercase tracking-wider mb-4">
+        <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-12 md:mb-16">
+          <span className="inline-block text-[13px] sm:text-sm font-medium text-accent uppercase tracking-wider mb-3 sm:mb-4">
             Photo Gallery
           </span>
-          <h2 className="font-display text-3xl md:text-4xl lg:text-5xl font-bold text-brown-deep mb-6">
+          <h2 className="font-display text-[26px] sm:text-3xl md:text-4xl lg:text-5xl font-bold text-brown-deep mb-4 sm:mb-6">
             Glimpses of Poba
           </h2>
-          <p className="text-lg text-muted-foreground leading-relaxed">
+          <p className="text-[14px] sm:text-base md:text-lg text-muted-foreground leading-relaxed">
             Explore the natural beauty of Poba Reserve Forest and our conservation efforts.
           </p>
         </div>
 
-        <div className="grid grid-cols-2 md:grid-cols-3 gap-4 md:gap-6">
+        <div className="grid grid-cols-2 md:grid-cols-3 gap-3 sm:gap-4 md:gap-6">
           {allImages.map((image, index) => (
             <div
               key={index}
@@ -65,11 +77,13 @@ const Gallery = () => {
               <img
                 src={image.src}
                 alt={image.alt}
+                loading="lazy"
+                decoding="async"
                 className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
               />
               <div className="absolute inset-0 bg-brown-deep/15 md:bg-brown-deep/0 md:group-hover:bg-brown-deep/40 transition-colors duration-300" />
-              <div className="absolute bottom-0 left-0 right-0 p-4 translate-y-0 md:translate-y-full md:group-hover:translate-y-0 transition-transform duration-300">
-                <span className="inline-block bg-cream/90 text-brown-deep text-xs font-medium px-3 py-1 rounded-full shadow-sm">
+              <div className="absolute bottom-0 left-0 right-0 p-2.5 sm:p-4 translate-y-0 md:translate-y-full md:group-hover:translate-y-0 transition-transform duration-300">
+                <span className="inline-block bg-cream/90 text-brown-deep text-[10px] sm:text-xs font-medium px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-full shadow-sm">
                   {image.category}
                 </span>
               </div>

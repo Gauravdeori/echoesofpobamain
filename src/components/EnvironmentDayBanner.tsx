@@ -30,7 +30,7 @@ const EnvironmentDayBanner = () => {
             </span>
           </div>
           <Link
-            to="/#environment-day"
+            to="/our-work#environment-day"
             className="inline-flex items-center gap-1.5 bg-cream/15 hover:bg-cream/25 backdrop-blur-sm border border-cream/20 rounded-full px-4 py-1.5 text-cream text-sm font-medium transition-all duration-300 hover:gap-2.5"
           >
             View Gallery

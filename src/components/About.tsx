@@ -1,17 +1,19 @@
 import { Leaf } from "lucide-react";
-import watercolorTree from "@/assets/watercolor-tree.png";
+import pobaRiverSunset from "@/assets/poba-river-sunset.jpg";
 
 const About = () => {
   return (
     <section className="section-padding bg-background">
       <div className="container-wide">
         <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
-          {/* Left — Watercolor Tree */}
-          <div className="flex justify-center">
+          {/* Left — Poba landscape */}
+          <div className="group rounded-[1.5rem] md:rounded-[1.75rem] overflow-hidden shadow-card">
             <img
-              src={watercolorTree}
-              alt="Watercolor illustration of a tree representing growth and conservation"
-              className="w-full max-w-md h-auto drop-shadow-sm"
+              src={pobaRiverSunset}
+              alt="Aerial view of braided river channels and sandbars beside the forest at sunset"
+              loading="lazy"
+              decoding="async"
+              className="w-full h-full aspect-[4/3] object-cover object-center transition-transform duration-700 group-hover:scale-105"
             />
           </div>
 

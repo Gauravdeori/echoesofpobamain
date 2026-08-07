@@ -7,7 +7,7 @@ const exploreLinks = [
   { to: "/about", label: "About Us" },
   { to: "/our-work", label: "Our Work" },
   { to: "/gallery", label: "Photo Gallery" },
-  { to: "/#environment-day", label: "Environment Day" },
+  { to: "/our-work#environment-day", label: "Environment Day" },
 ];
 
 const getInvolvedLinks = [
@@ -18,8 +18,8 @@ const getInvolvedLinks = [
 
 const supportLinks = [
   { to: "/about#mission", label: "FAQs" },
-  { to: "/about#values", label: "Privacy Policy" },
-  { to: "/about#values", label: "Terms of Use" },
+  { to: "/privacy-policy", label: "Privacy Policy" },
+  { to: "/terms", label: "Terms & Conditions" },
 ];
 
 const Contact = () => {
@@ -237,12 +237,25 @@ const Contact = () => {
 
         {/* Bottom Copyright Bar */}
         <div className="mt-16 pt-8 border-t border-cream/5 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-cream/50">
-          <p>
-            © {new Date().getFullYear()} Echoes of Poba. All rights reserved.
-          </p>
-          <div className="flex items-center gap-1.5">
-            <span>Designed with 💚 for nature</span>
+          <div className="flex flex-col sm:flex-row items-center gap-2 sm:gap-4 text-center sm:text-left">
+            <p>© {new Date().getFullYear()} Echoes of Poba. All rights reserved.</p>
+            <span className="hidden sm:inline text-cream/20">•</span>
+            <div className="flex items-center gap-3">
+              <Link to="/privacy-policy" className="hover:text-moss transition-colors">
+                Privacy Policy
+              </Link>
+              <span className="text-cream/20">•</span>
+              <Link to="/terms" className="hover:text-moss transition-colors">
+                Terms &amp; Conditions
+              </Link>
+            </div>
           </div>
+          <p className="text-center md:text-right">
+            Designed &amp; developed by{" "}
+            <span className="text-cream/75 font-medium">Webrostudios</span>
+            <span className="text-cream/35"> — a subbrand of </span>
+            <span className="text-cream/75 font-medium">THEPOSTERZZ</span>
+          </p>
         </div>
       </div>
     </footer>

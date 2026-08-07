@@ -9,6 +9,8 @@ import AboutPage from "./pages/AboutPage";
 import OurWorkPage from "./pages/OurWorkPage";
 import GalleryPage from "./pages/GalleryPage";
 import VolunteerPage from "./pages/VolunteerPage";
+import PrivacyPolicy from "./pages/PrivacyPolicy";
+import TermsAndConditions from "./pages/TermsAndConditions";
 import NotFound from "./pages/NotFound";
 
 // Lazy-load all admin modules so Firebase is only loaded when visiting /admin
@@ -80,6 +82,8 @@ const App = () => (
           <Route path="/our-work" element={<OurWorkPage />} />
           <Route path="/gallery" element={<GalleryPage />} />
           <Route path="/volunteer" element={<VolunteerPage />} />
+          <Route path="/privacy-policy" element={<PrivacyPolicy />} />
+          <Route path="/terms" element={<TermsAndConditions />} />
 
           {/* ── Admin routes (hidden, no public link) ── */}
           <Route

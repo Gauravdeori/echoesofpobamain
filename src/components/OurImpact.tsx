@@ -1,94 +1,58 @@
-import { Recycle, Users, Sprout, Globe, ArrowRight } from "lucide-react";
-import { Link } from "react-router-dom";
-
-const stats = [
-  {
-    icon: Recycle,
-    value: "10+",
-    label: "Cleanup Drives",
-    desc: "Consistent efforts to clear solid waste from forest trails.",
-  },
-  {
-    icon: Users,
-    value: "30+",
-    label: "Active Volunteers",
-    desc: "Empowering village youth in collaborative action.",
-  },
-  {
-    icon: Sprout,
-    value: "150kg",
-    label: "Waste Collected",
-    desc: "Plastics and metal debris removed from nature.",
-  },
-  {
-    icon: Globe,
-    value: "10km",
-    label: "Trails Cleaned",
-    desc: "Clearing wildlife corridors and footprints paths.",
-  },
-];
+import { Leaf } from "lucide-react";
 
 const OurImpact = () => {
+  const stats = [
+    { value: "10+", label: "Cleanup Drives" },
+    { value: "30+", label: "Volunteers" },
+    { value: "150kg", label: "Waste Collected" },
+    { value: "10km", label: "Trails Cleaned" },
+  ];
+
   return (
-    <section className="bg-forest-deep text-cream py-20 px-4 md:px-8 border-t border-cream/5">
+    <section className="py-12 md:py-16 bg-secondary/40 border-y border-border/40 px-4 md:px-8">
       <div className="container-wide">
-        <div className="grid lg:grid-cols-12 gap-12 items-center">
-          {/* Left Text Block */}
-          <div className="lg:col-span-4 space-y-6">
-            <span className="text-xs font-semibold text-moss uppercase tracking-widest block">
-              OUR IMPACT
-            </span>
-            <h2 className="font-display text-3xl md:text-4xl lg:text-5xl font-bold leading-tight">
-              Real impact.<br />
-              Lasting change.
-            </h2>
-            <p className="text-cream/70 text-sm md:text-base leading-relaxed max-w-sm">
-              We believe in measurable, transparent, and direct conservation actions 
-              to keep Poba Reserve Forest clean and safe.
-            </p>
-            <div className="pt-2">
-              <Link
-                to="/our-work"
-                className="inline-flex items-center gap-2 border border-cream/20 hover:border-moss hover:bg-moss/10 rounded-full px-6 py-3 text-sm font-semibold text-cream transition-all duration-300 group"
-              >
-                View Impact Details
-                <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
-              </Link>
+        <div className="grid lg:grid-cols-[1fr_2.2fr] gap-10 lg:gap-14 items-center">
+          {/* Left Column */}
+          <div>
+            <div className="flex items-center gap-2 mb-4">
+              <Leaf className="w-[15px] h-[15px] text-moss" />
+              <span className="text-[10px] md:text-[11px] font-bold text-moss uppercase tracking-[0.16em]">
+                OUR IMPACT
+              </span>
             </div>
+            <h2 className="font-display text-[26px] sm:text-[30px] lg:text-[34px] font-bold leading-[1.2] tracking-[-0.01em] text-foreground">
+              Together,<br />We Make a<br />Difference
+            </h2>
           </div>
 
-          {/* Right Grid Stats */}
-          <div className="lg:col-span-8">
-            <div className="grid sm:grid-cols-2 md:grid-cols-4 gap-8">
-              {stats.map((s, idx) => {
-                const borderClasses = idx === 0 
-                  ? "border-l-0 pl-0" 
-                  : idx === 1
-                  ? "border-l-0 pl-0 sm:border-l sm:pl-6" 
-                  : idx === 2
-                  ? "border-l-0 pl-0 md:border-l md:pl-6"
-                  : "border-l-0 pl-0 sm:border-l sm:pl-6";
+          {/* Right Column: Stats Row */}
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-y-8">
+            {stats.map((stat, idx) => {
+              // Render a trailing "+" a touch smaller, as in the design
+              const match = stat.value.match(/^(.*?)(\+)$/);
+              const [figure, suffix] = match ? [match[1], match[2]] : [stat.value, ""];
 
-                return (
-                  <div key={idx} className={`space-y-4 border-cream/10 ${borderClasses}`}>
-                    <div className="w-10 h-10 rounded-lg bg-cream/5 flex items-center justify-center text-moss border border-cream/10">
-                    <s.icon className="w-5 h-5" />
-                  </div>
-                  <div>
-                    <div className="text-3xl md:text-4xl font-display font-bold text-cream tracking-tight">
-                      {s.value}
-                    </div>
-                    <div className="text-sm font-semibold text-moss mt-1">
-                      {s.label}
-                    </div>
-                    <p className="text-xs text-cream/50 mt-2 leading-relaxed">
-                      {s.desc}
-                    </p>
-                  </div>
+              return (
+                <div
+                  key={idx}
+                  className={`flex flex-col pr-3 sm:pr-4 ${
+                    idx % 2 !== 0 ? "pl-4 sm:pl-5 border-l border-moss/25" : "pl-0"
+                  } ${
+                    idx !== 0
+                      ? "md:pl-6 lg:pl-8 md:border-l md:border-moss/25"
+                      : "md:pl-0 md:border-l-0"
+                  }`}
+                >
+                  <span className="font-display text-[34px] sm:text-[40px] md:text-[46px] lg:text-[52px] font-bold text-forest-deep mb-1.5 tracking-[-0.02em] leading-none">
+                    {figure}
+                    {suffix && <span className="text-[0.7em] align-top">{suffix}</span>}
+                  </span>
+                  <span className="text-[12px] md:text-[13px] font-medium text-foreground/65">
+                    {stat.label}
+                  </span>
                 </div>
               );
             })}
-            </div>
           </div>
         </div>
       </div>

@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from "react";
 import { Button } from "@/components/ui/button";
-import { Sparkles, Camera, ChevronDown, ChevronUp, X } from "lucide-react";
+import { Leaf, Camera, ChevronDown, ChevronUp, X } from "lucide-react";
 
 /* ─── intersection-observer hook for scroll animations ─── */
 function useReveal() {
@@ -57,46 +57,48 @@ const EnvironmentDay = () => {
   const displayedImages = showAll ? galleryImages : galleryImages.slice(0, 6);
 
   return (
-    <section className="section-padding bg-secondary/30" style={{ background: "var(--gradient-section)" }}>
+    <section className="bg-secondary/40 border-y border-border/40 px-4 md:px-8 py-12 sm:py-14 md:py-20">
       <div
         ref={sectionReveal.ref}
         className={`container-wide transition-all duration-700 ${sectionReveal.visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"}`}
       >
-        <div className="text-center mb-14">
-          <div className="inline-flex items-center gap-2 bg-primary/10 rounded-full px-4 py-2 mb-6">
-            <Sparkles className="w-4 h-4 text-primary" />
-            <span className="text-sm font-medium text-primary">Drive Highlights</span>
+        <div className="text-center mb-10 md:mb-12">
+          <div className="inline-flex items-center gap-2 mb-4">
+            <Leaf className="w-[15px] h-[15px] text-moss" />
+            <span className="text-[10px] md:text-[11px] font-bold text-moss uppercase tracking-[0.16em]">
+              Drive Highlights
+            </span>
           </div>
-          <h2 className="font-display text-3xl md:text-5xl font-bold text-brown-deep mb-4">
+          <h2 className="font-display text-[25px] sm:text-[32px] lg:text-[36px] font-bold leading-[1.2] sm:leading-[1.15] tracking-[-0.01em] text-foreground mb-4">
             World Environment Day 2026
           </h2>
-          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            Our cleanliness, awareness, and plantation drive was a resounding success. 
+          <p className="text-[13.5px] sm:text-[14px] md:text-[15px] text-foreground/65 leading-[1.75] sm:leading-[1.8] max-w-xl mx-auto">
+            Our cleanliness, awareness, and plantation drive was a resounding success.
             Thank you to all our volunteers for stepping up to protect Poba!
           </p>
         </div>
 
         {/* Info stats */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-6 mb-16 max-w-4xl mx-auto">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-5 mb-12 max-w-4xl mx-auto">
           {[
             { label: "Saplings Planted", value: "50+" },
             { label: "Volunteers Joined", value: "30+" },
             { label: "Areas Cleaned", value: "Jonai & Rangkop" },
             { label: "Event Date", value: "June 5, 2026" }
           ].map((stat, i) => (
-            <div key={i} className="bg-cream rounded-2xl p-6 shadow-soft border border-border/50 text-center">
-              <span className="block text-2xl md:text-3xl font-bold text-primary mb-1">{stat.value}</span>
-              <span className="text-xs text-muted-foreground uppercase tracking-wider">{stat.label}</span>
+            <div key={i} className="bg-white rounded-[1.25rem] p-4 sm:p-5 md:p-6 shadow-soft text-center flex flex-col justify-center">
+              <span className="block font-display text-[18px] sm:text-[22px] md:text-[26px] font-bold text-forest-deep leading-tight tracking-[-0.01em] mb-1.5 break-words">{stat.value}</span>
+              <span className="text-[9.5px] sm:text-[10px] md:text-[11px] text-foreground/60 uppercase tracking-[0.1em] sm:tracking-[0.12em] font-medium">{stat.label}</span>
             </div>
           ))}
         </div>
 
         {/* Gallery Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-5">
           {displayedImages.map((image, i) => (
             <div
               key={i}
-              className="group relative rounded-2xl overflow-hidden shadow-card hover:shadow-elevated transition-all duration-500 hover:-translate-y-1 bg-cream border border-border/50 flex flex-col cursor-pointer"
+              className="group relative rounded-[1.25rem] md:rounded-[1.5rem] overflow-hidden shadow-soft hover:shadow-card transition-all duration-500 hover:-translate-y-1 bg-white flex flex-col cursor-pointer"
               onClick={() => setSelectedImage(image.src)}
             >
               <div className="aspect-[4/3] relative overflow-hidden bg-muted">
@@ -106,14 +108,14 @@ const EnvironmentDay = () => {
                   className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                   loading="lazy"
                 />
-                <div className="absolute inset-0 bg-brown-deep/15 md:bg-brown-deep/0 md:group-hover:bg-brown-deep/40 transition-colors duration-300 flex items-center justify-center">
-                  <div className="bg-cream/90 text-brown-deep rounded-full p-3 opacity-0 group-hover:opacity-100 transition-opacity duration-300 shadow-md">
-                    <Camera className="w-5 h-5" />
+                <div className="absolute inset-0 bg-forest-deep/10 md:bg-forest-deep/0 md:group-hover:bg-forest-deep/35 transition-colors duration-300 flex items-center justify-center">
+                  <div className="bg-white text-forest-deep rounded-full p-2.5 opacity-0 group-hover:opacity-100 transition-opacity duration-300 shadow-md">
+                    <Camera className="w-[18px] h-[18px]" />
                   </div>
                 </div>
               </div>
               <div className="p-5 flex-grow flex items-center">
-                <p className="text-sm text-muted-foreground font-medium text-center w-full">
+                <p className="text-[12.5px] md:text-[13px] text-foreground/60 leading-[1.65] text-center w-full">
                   {image.caption}
                 </p>
               </div>
@@ -122,16 +124,14 @@ const EnvironmentDay = () => {
         </div>
 
         {/* Show More / Show Less Button */}
-        <div className="text-center mt-12">
+        <div className="text-center mt-10">
           <Button
             onClick={() => setShowAll(!showAll)}
-            variant="outline"
-            size="lg"
-            className="gap-2 bg-cream hover:bg-cream/80 border-border"
+            className="bg-forest-deep text-cream hover:bg-forest-deep/90 font-medium px-5 rounded-full text-[13px] flex items-center gap-2 h-11 mx-auto"
           >
-            <Camera className="w-4 h-4 text-primary" />
+            <Camera className="w-[15px] h-[15px]" />
             {showAll ? "Show Less" : "Show More Photos"}
-            {showAll ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
+            {showAll ? <ChevronUp className="w-[15px] h-[15px]" /> : <ChevronDown className="w-[15px] h-[15px]" />}
           </Button>
         </div>
       </div>
@@ -139,7 +139,7 @@ const EnvironmentDay = () => {
       {/* Lightbox */}
       {selectedImage && (
         <div
-          className="fixed inset-0 z-50 bg-brown-deep/95 flex items-center justify-center p-4"
+          className="fixed inset-0 z-[60] bg-forest-deep/95 backdrop-blur-sm flex items-center justify-center p-4"
           onClick={() => setSelectedImage(null)}
         >
           <button
@@ -152,7 +152,7 @@ const EnvironmentDay = () => {
           <img
             src={selectedImage}
             alt="Environment Day Lightbox"
-            className="max-w-full max-h-[90vh] rounded-lg shadow-elevated"
+            className="max-w-full max-h-[90vh] rounded-[1.25rem] shadow-elevated"
             onClick={(e) => e.stopPropagation()}
           />
         </div>

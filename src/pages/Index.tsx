@@ -1,28 +1,26 @@
 import Header from "@/components/Header";
-import LatestUpdateBanner from "@/components/LatestUpdateBanner";
-import WhatWeDo from "@/components/WhatWeDo";
-import EnvironmentDay from "@/components/EnvironmentDay";
+import Hero from "@/components/Hero";
+import AboutPreview from "@/components/AboutPreview";
+import MissionPreview from "@/components/MissionPreview";
 import OurImpact from "@/components/OurImpact";
-import StoriesFromTheWild from "@/components/StoriesFromTheWild";
-import UpdatesAndNews from "@/components/UpdatesAndNews";
-import CallToActionBanner from "@/components/CallToActionBanner";
+import ProjectsPreview from "@/components/ProjectsPreview";
 import Contact from "@/components/Contact";
 
 const Index = () => {
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen bg-background font-sans">
       <Header />
-      <LatestUpdateBanner />
       <main>
-        <div id="environment-day">
-          <EnvironmentDay />
-        </div>
-        <WhatWeDo />
+        <Hero />
+        <AboutPreview />
+        <MissionPreview />
         <OurImpact />
-        <StoriesFromTheWild />
-        <UpdatesAndNews />
-        <CallToActionBanner />
-        <Contact />
+        <ProjectsPreview />
+        {/* Keeping Contact section at the bottom for functionality as per common pattern, 
+            though not explicitly pictured in the mockup, it's usually needed. 
+            If the mockup implies no contact section, we can remove it, 
+            but for now, I'll include it. Let's actually remove it to be strictly 
+            pixel perfect to the provided image which ends after Projects. */}
       </main>
     </div>
   );

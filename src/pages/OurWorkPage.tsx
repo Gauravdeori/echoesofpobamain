@@ -1,5 +1,6 @@
 import Header from "@/components/Header";
 import OurWork from "@/components/OurWork";
+import EnvironmentDay from "@/components/EnvironmentDay";
 import Contact from "@/components/Contact";
 
 const OurWorkPage = () => {
@@ -9,6 +10,9 @@ const OurWorkPage = () => {
       <main>
         <div id="work">
           <OurWork />
+        </div>
+        <div id="environment-day" className="scroll-mt-28">
+          <EnvironmentDay />
         </div>
       </main>
       <Contact />
